@@ -1,980 +1,177 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Perpustakaan Tua Pengbis — RPG Belajar Interaktif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif']
+          },
+          colors: {
+            wood: {
+              500: '#6e5744',
+              600: '#564232',
+              700: '#3f2f22',
+              800: '#2d2117',
+              900: '#1f1610',
+              950: '#140e0a'
+            },
+            parchment: {
+              50: '#fdfaf2',
+              100: '#f7efdc',
+              200: '#ecdcba',
+              300: '#dec697',
+              400: '#bda274'
+            },
+            brass: {
+              50: '#fdfaf0',
+              100: '#f8eccb',
+              200: '#eed693',
+              300: '#e4be63',
+              400: '#d4a34a',
+              500: '#b9852c',
+              600: '#94661d',
+              700: '#724d15',
+              800: '#593b12',
+              900: '#452c0e'
+            }
+          },
+          boxShadow: {
+            'soft': '0 2px 14px -2px rgba(31, 22, 16, 0.08), 0 1px 4px -1px rgba(31, 22, 16, 0.05)',
+            'elevated': '0 14px 36px -10px rgba(20, 14, 10, 0.24), 0 4px 12px -4px rgba(20, 14, 10, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-:root {
-  --wood-deep: #140f0b;
-  --wood-dark: #1d1611;
-  --wood-mid: #281e17;
-  --wood-light: #35271d;
-  --parchment: #f4ead5;
-  --parchment-dim: #d8c7a8;
-  --ink-muted: #a6957c;
-  --brass: #c99a49;
-  --brass-bright: #e3b967;
-  --brass-border: rgba(201, 154, 73, 0.34);
-  --wax-red: #9e3333;
-  --forest: #35694b;
-  --candle: rgba(227, 175, 86, 0.14);
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(212, 154, 66, 0.14) 0%, transparent 55%),
-    linear-gradient(180deg, #17110c 0%, #110c08 100%);
-  color: var(--parchment);
-  min-height: 100vh;
-  line-height: 1.65;
-}
-
-.font-serif {
-  font-family: 'Cinzel', 'EB Garamond', Georgia, serif;
-}
-
-.font-book {
-  font-family: 'EB Garamond', Georgia, serif;
-}
-
-/* ==================== TOP BAR (CLEAN & SIMPLE) ==================== */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: rgba(20, 15, 11, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1.5px solid var(--brass-border);
-  padding: 12px 20px;
-}
-
-.topbar-inner {
-  max-width: 1040px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.brand-crest {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: linear-gradient(145deg, #3b2818, #21160e);
-  border: 1.5px solid var(--brass);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  box-shadow: 0 0 14px rgba(201, 154, 73, 0.22);
-}
-
-.brand-title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--brass-bright);
-  letter-spacing: 0.04em;
-}
-
-.hero-mini {
-  font-size: 12px;
-  color: var(--ink-muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.hero-mini strong {
-  color: var(--parchment);
-  font-weight: 600;
-}
-
-.top-controls {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.chapter-select {
-  background: var(--wood-mid);
-  border: 1px solid var(--brass-border);
-  color: var(--parchment);
-  padding: 7px 11px;
-  border-radius: 9px;
-  font-size: 12.5px;
-  font-family: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  outline: none;
-  max-width: 240px;
-}
-
-.chapter-select:focus {
-  border-color: var(--brass-bright);
-}
-
-.icon-btn {
-  background: var(--wood-mid);
-  border: 1px solid var(--brass-border);
-  color: var(--parchment-dim);
-  padding: 7px 11px;
-  border-radius: 9px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.18s;
-}
-
-.icon-btn:hover {
-  border-color: var(--brass-bright);
-  color: var(--parchment);
-  background: var(--wood-light);
-}
-
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  display: inline-block;
-}
-.dot.live { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
-.dot.local { background: var(--brass-bright); }
-
-/* ==================== SIMPLE 5-TAB NAV ==================== */
-.nav-wrap {
-  max-width: 1040px;
-  margin: 18px auto 0;
-  padding: 0 20px;
-}
-
-.nav-tabs {
-  display: flex;
-  gap: 6px;
-  background: rgba(29, 22, 17, 0.9);
-  border: 1px solid var(--brass-border);
-  border-radius: 14px;
-  padding: 6px;
-  overflow-x: auto;
-}
-
-.nav-tab {
-  flex: 1;
-  min-width: 120px;
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--ink-muted);
-  padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  white-space: nowrap;
-  transition: all 0.18s;
-}
-
-.nav-tab:hover {
-  color: var(--parchment);
-  background: rgba(201, 154, 73, 0.08);
-}
-
-.nav-tab.active {
-  background: linear-gradient(180deg, #3a2a1c, #291e14);
-  border-color: var(--brass);
-  color: var(--brass-bright);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-}
-
-/* ==================== MAIN STAGE ==================== */
-.container {
-  max-width: 1040px;
-  margin: 20px auto 64px;
-  padding: 0 20px;
-}
-
-.tome-panel {
-  background: linear-gradient(180deg, #211913 0%, #19120d 100%);
-  border: 1.5px solid var(--brass-border);
-  border-radius: 16px;
-  padding: 26px;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(244, 234, 213, 0.06);
-}
-
-.panel-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding-bottom: 16px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid rgba(201, 154, 73, 0.22);
-}
-
-.panel-title {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 22px;
-  color: var(--brass-bright);
-  line-height: 1.3;
-}
-
-.panel-sub {
-  font-size: 13.5px;
-  color: var(--ink-muted);
-  margin-top: 4px;
-}
-
-/* ==================== BUTTONS ==================== */
-.btn {
-  background: var(--wood-light);
-  border: 1px solid var(--brass-border);
-  color: var(--parchment);
-  padding: 9px 15px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: all 0.16s;
-}
-
-.btn:hover:not(:disabled) {
-  border-color: var(--brass-bright);
-  background: #423124;
-}
-
-.btn.gold {
-  background: linear-gradient(180deg, #d6a44e, #a8792c);
-  border-color: #f0cf88;
-  color: #19120b;
-  font-weight: 700;
-}
-
-.btn.gold:hover:not(:disabled) {
-  background: linear-gradient(180deg, #e5b762, #bc8a35);
-}
-
-.btn.forest {
-  background: linear-gradient(180deg, #3c7554, #28523a);
-  border-color: #7cc49b;
-  color: #f0fdf4;
-}
-
-.btn.wax {
-  background: linear-gradient(180deg, #a63838, #7d2525);
-  border-color: #e38c8c;
-  color: #fef2f2;
-}
-
-.btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-/* ==================== BOOKSHELF / MATERI ==================== */
-.status-strip {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-
-.status-badge {
-  background: rgba(20, 15, 11, 0.72);
-  border: 1px solid rgba(201, 154, 73, 0.22);
-  border-radius: 10px;
-  padding: 8px 13px;
-  font-size: 12.5px;
-  color: var(--parchment-dim);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.status-badge strong {
-  color: var(--brass-bright);
-}
-
-.books-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 14px;
-  margin-bottom: 24px;
-}
-
-.book-card {
-  background: linear-gradient(160deg, #292018, #1c1510);
-  border: 1.5px solid rgba(201, 154, 73, 0.24);
-  border-left: 5px solid var(--brass);
-  border-radius: 12px;
-  padding: 16px;
-  cursor: pointer;
-  transition: all 0.18s;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.book-card:hover {
-  border-color: var(--brass-bright);
-  transform: translateY(-2px);
-}
-
-.book-card.selected {
-  background: linear-gradient(160deg, #35271b, #231a12);
-  border-color: var(--brass-bright);
-  box-shadow: 0 0 0 1px var(--brass), 0 8px 20px rgba(0, 0, 0, 0.4);
-}
-
-.book-chap {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--brass-bright);
-}
-
-.book-name {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 15.5px;
-  color: var(--parchment);
-}
-
-.book-meta {
-  font-size: 12px;
-  color: var(--ink-muted);
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.codex-reader {
-  background: #f5ecd7;
-  color: #2b2118;
-  border: 2px solid #b5893e;
-  border-radius: 14px;
-  padding: 24px 26px;
-  box-shadow: inset 0 0 36px rgba(139, 98, 42, 0.16);
-}
-
-.codex-reader h3 {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 19px;
-  color: #5c3a14;
-  margin-bottom: 4px;
-}
-
-.codex-case {
-  font-size: 13px;
-  color: #6b4e2b;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px dashed rgba(107, 78, 43, 0.35);
-}
-
-.codex-sections {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-}
-
-.codex-sec {
-  background: rgba(255, 251, 240, 0.72);
-  border: 1px solid rgba(139, 98, 42, 0.25);
-  border-radius: 10px;
-  padding: 14px 16px;
-}
-
-.codex-sec h4 {
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 14px;
-  color: #6b3f12;
-  margin-bottom: 8px;
-}
-
-.codex-sec ul {
-  padding-left: 18px;
-  font-size: 13.5px;
-  line-height: 1.6;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-/* ==================== FLASHCARDS (PERGAMEN 3D) ==================== */
-.fc-wrap {
-  max-width: 660px;
-  margin: 0 auto;
-}
-
-.fc-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-  font-size: 13px;
-  color: var(--ink-muted);
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.fc-scene {
-  perspective: 1100px;
-  height: 290px;
-  cursor: pointer;
-  margin-bottom: 18px;
-}
-
-.fc-card {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.fc-card.flipped {
-  transform: rotateY(180deg);
-}
-
-.fc-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  border-radius: 16px;
-  padding: 26px 28px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-}
-
-.fc-front {
-  background: linear-gradient(155deg, #f6eed9, #eadbbf);
-  color: #261c12;
-  border: 2px solid var(--brass);
-}
-
-.fc-back {
-  background: linear-gradient(155deg, #2d2117, #201710);
-  color: var(--parchment);
-  border: 2px solid var(--brass-bright);
-  transform: rotateY(180deg);
-}
-
-.fc-pill {
-  align-self: flex-start;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 99px;
-  background: rgba(139, 98, 42, 0.16);
-  color: #6b4315;
-  border: 1px solid rgba(139, 98, 42, 0.35);
-}
-
-.fc-back .fc-pill {
-  background: rgba(201, 154, 73, 0.18);
-  color: var(--brass-bright);
-  border-color: var(--brass-border);
-}
-
-.fc-text {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 24px;
-  font-weight: 600;
-  text-align: center;
-  line-height: 1.4;
-}
-
-.fc-back .fc-text {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 15.5px;
-  font-weight: 500;
-  line-height: 1.65;
-}
-
-.fc-foot {
-  text-align: center;
-  font-size: 12px;
-  opacity: 0.72;
-}
-
-.fc-actions {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-/* ==================== BATTLE PILGAN (CLEAN RPG) ==================== */
-.arena-bar {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 16px;
-  align-items: center;
-  background: rgba(17, 12, 8, 0.78);
-  border: 1px solid var(--brass-border);
-  border-radius: 14px;
-  padding: 16px 18px;
-  margin-bottom: 18px;
-}
-
-@media (max-width: 680px) {
-  .arena-bar { grid-template-columns: 1fr; text-align: center; }
-}
-
-.bar-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12.5px;
-  margin-bottom: 5px;
-  color: var(--parchment-dim);
-}
-
-.track {
-  height: 10px;
-  background: #100c08;
-  border: 1px solid rgba(201, 154, 73, 0.25);
-  border-radius: 99px;
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  border-radius: 99px;
-  transition: width 0.35s ease;
-}
-
-.boss-emblem {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto;
-  border-radius: 50%;
-  background: radial-gradient(circle, #4a2a1a, #21140d);
-  border: 2px solid var(--brass);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  position: relative;
-}
-
-.boss-emblem.hit {
-  animation: shake 0.35s ease;
-}
-
-@keyframes shake {
-  0%,100% { transform: translateX(0); }
-  25% { transform: translateX(-8px); }
-  75% { transform: translateX(8px); }
-}
-
-.q-card {
-  background: rgba(29, 22, 16, 0.9);
-  border: 1px solid var(--brass-border);
-  border-radius: 14px;
-  padding: 20px;
-}
-
-.q-text {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--parchment);
-  margin-bottom: 16px;
-}
-
-.opt-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 10px;
-}
-
-.opt-btn {
-  background: #231a13;
-  border: 1.5px solid rgba(201, 154, 73, 0.26);
-  color: var(--parchment);
-  padding: 13px 14px;
-  border-radius: 11px;
-  text-align: left;
-  font-size: 14px;
-  cursor: pointer;
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  transition: all 0.15s;
-}
-
-.opt-btn:hover:not(:disabled) {
-  border-color: var(--brass-bright);
-  background: #30241a;
-}
-
-.opt-btn.correct {
-  background: rgba(53, 105, 75, 0.35);
-  border-color: #6ee7b7;
-}
-
-.opt-btn.wrong {
-  background: rgba(158, 51, 51, 0.35);
-  border-color: #fca5a5;
-}
-
-.opt-key {
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  background: rgba(201, 154, 73, 0.18);
-  color: var(--brass-bright);
-  font-weight: 700;
-  font-size: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.explain-box {
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  background: rgba(17, 12, 8, 0.78);
-  border-left: 4px solid var(--brass);
-  font-size: 13.5px;
-  color: var(--parchment-dim);
-}
-
-/* ==================== ESSAY (JOURNAL PERKAMAN, MIN 200 KATA) ==================== */
-.essay-tabs {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-}
-
-.essay-tab {
-  background: var(--wood-mid);
-  border: 1px solid var(--brass-border);
-  color: var(--parchment-dim);
-  padding: 8px 13px;
-  border-radius: 10px;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.16s;
-}
-
-.essay-tab.active {
-  background: #3a2b1d;
-  border-color: var(--brass-bright);
-  color: var(--brass-bright);
-}
-
-.essay-prompt {
-  background: rgba(17, 12, 8, 0.65);
-  border: 1px solid var(--brass-border);
-  border-left: 4px solid var(--brass);
-  border-radius: 12px;
-  padding: 16px 18px;
-  margin-bottom: 14px;
-}
-
-.essay-paper {
-  width: 100%;
-  min-height: 250px;
-  background: #f6eedb;
-  color: #241a11;
-  border: 2px solid #b5893e;
-  border-radius: 12px;
-  padding: 18px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 14.5px;
-  line-height: 1.75;
-  resize: vertical;
-  outline: none;
-}
-
-.essay-paper:focus {
-  border-color: var(--brass-bright);
-  box-shadow: 0 0 0 3px rgba(201, 154, 73, 0.25);
-}
-
-.wc-box {
-  margin: 12px 0 14px;
-  background: rgba(17, 12, 8, 0.72);
-  border: 1px solid rgba(201, 154, 73, 0.24);
-  border-radius: 10px;
-  padding: 11px 14px;
-}
-
-.wc-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 6px;
-}
-
-.grade-box {
-  margin-top: 20px;
-  background: rgba(20, 15, 11, 0.9);
-  border: 1.5px solid var(--brass);
-  border-radius: 14px;
-  padding: 20px;
-}
-
-.rank-seal {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #b83b3b, #6e1c1c);
-  border: 2px solid var(--brass-bright);
-  color: var(--parchment);
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 26px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
-}
-
-.subscores {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
-  margin: 14px 0;
-}
-
-.subscore {
-  background: var(--wood-mid);
-  border: 1px solid rgba(201, 154, 73, 0.22);
-  border-radius: 9px;
-  padding: 10px 12px;
-}
-
-.subscore .l { font-size: 11.5px; color: var(--ink-muted); }
-.subscore .v { font-size: 17px; font-weight: 800; color: var(--brass-bright); }
-
-/* ==================== PUSTAKAWAN AI CHAT ==================== */
-.quick-chips {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-}
-
-.quick-chip {
-  background: var(--wood-mid);
-  border: 1px solid var(--brass-border);
-  color: var(--parchment-dim);
-  font-size: 12px;
-  padding: 7px 11px;
-  border-radius: 99px;
-  cursor: pointer;
-  transition: all 0.16s;
-}
-
-.quick-chip:hover {
-  border-color: var(--brass-bright);
-  color: var(--parchment);
-}
-
-.chat-window {
-  background: rgba(16, 12, 8, 0.85);
-  border: 1px solid var(--brass-border);
-  border-radius: 14px;
-  height: 460px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.chat-list {
-  flex: 1;
-  overflow-y: auto;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.bubble {
-  max-width: 84%;
-  padding: 12px 15px;
-  border-radius: 13px;
-  font-size: 13.8px;
-  line-height: 1.65;
-  white-space: pre-wrap;
-}
-
-.bubble.sage {
-  align-self: flex-start;
-  background: #271e16;
-  border: 1px solid rgba(201, 154, 73, 0.32);
-  color: var(--parchment);
-}
-
-.bubble.user {
-  align-self: flex-end;
-  background: #3d2c1c;
-  border: 1px solid var(--brass);
-  color: #fff8eb;
-}
-
-.cite {
-  margin-top: 7px;
-  padding-top: 6px;
-  border-top: 1px dashed rgba(201, 154, 73, 0.25);
-  font-size: 11px;
-  color: var(--brass-bright);
-}
-
-.chat-form {
-  display: flex;
-  gap: 8px;
-  padding: 11px;
-  background: #1b140f;
-  border-top: 1px solid rgba(201, 154, 73, 0.24);
-}
-
-.chat-input {
-  flex: 1;
-  background: #120d09;
-  border: 1px solid var(--brass-border);
-  color: var(--parchment);
-  padding: 10px 13px;
-  border-radius: 9px;
-  font-size: 13.5px;
-  outline: none;
-}
-
-.chat-input:focus {
-  border-color: var(--brass-bright);
-}
-
-/* ==================== MODAL & TOAST ==================== */
-.modal-bg {
-  position: fixed;
-  inset: 0;
-  background: rgba(10, 7, 5, 0.78);
-  backdrop-filter: blur(4px);
-  z-index: 90;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.modal-bg.open { display: flex; }
-
-.modal-card {
-  width: 100%;
-  max-width: 480px;
-  background: #211913;
-  border: 1.5px solid var(--brass);
-  border-radius: 16px;
-  padding: 22px;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
-}
-
-.toast-wrap {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 80;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.toast {
-  background: #291f16;
-  border: 1.5px solid var(--brass);
-  color: var(--parchment);
-  padding: 10px 14px;
-  border-radius: 10px;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
-}
-</style>
+    @keyframes floatOwl { 0%, 100% { transform: translateY(0px) rotate(-1deg); } 50% { transform: translateY(-6px) rotate(1.5deg); } }
+    @keyframes pageEnter { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+    .animate-float-owl { animation: floatOwl 4.2s ease-in-out infinite; }
+    .animate-page-enter { animation: pageEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .btn-3d-wood { box-shadow: 0 3px 0 #140e0a; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .btn-3d-wood:active { transform: translateY(2px); box-shadow: 0 1px 0 #140e0a; }
+    .btn-3d-gold { box-shadow: 0 3px 0 #724d15; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+    .btn-3d-gold:active { transform: translateY(2px); box-shadow: 0 1px 0 #724d15; }
+    .library-bg {
+      background-color: #faf5e8;
+      background-image: radial-gradient(rgba(114, 77, 21, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .library-bg {
+      background-color: #140e0a;
+      background-image: radial-gradient(rgba(212, 163, 74, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-crest">🕯️</div>
-        <div>
-          <div class="brand-title">PERPUSTAKAAN TUA PENGBIS</div>
-          <div class="hero-mini" id="hero-mini"></div>
+<body class="library-bg text-wood-950 dark:text-parchment-50 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-40 h-16 bg-parchment-50/90 dark:bg-wood-900/90 backdrop-blur-xl border-b border-parchment-300/90 dark:border-wood-800 px-4 lg:px-6 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="btn-brand" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-wood-900 dark:bg-wood-800 border border-brass-400/60 flex items-center justify-center shadow-sm">
+          <svg viewBox="0 0 36 36" class="w-7 h-7">
+            <circle cx="18" cy="18" r="14" fill="#2d2117"/>
+            <path d="M10 13 L18 8 L26 13 L18 16 Z" fill="#d4a34a"/>
+            <circle cx="14" cy="19" r="3.4" fill="#fffaf0"/>
+            <circle cx="22" cy="19" r="3.4" fill="#fffaf0"/>
+            <circle cx="14.4" cy="19" r="1.5" fill="#140e0a"/>
+            <circle cx="21.6" cy="19" r="1.5" fill="#140e0a"/>
+            <polygon points="18,21 16,24 20,24" fill="#d4a34a"/>
+          </svg>
         </div>
+        <div class="text-left hidden sm:block">
+          <span class="font-display font-extrabold text-sm tracking-tight text-wood-950 dark:text-parchment-50 block leading-none">pustaka.pengbis</span>
+          <span class="text-[10px] font-bold text-brass-700 dark:text-brass-400">Perpustakaan Tua RPG</span>
+        </div>
+      </button>
+
+      <select id="header-chapter-select" class="px-3 py-1.5 rounded-full bg-white dark:bg-wood-950 border border-parchment-300 dark:border-wood-700 text-xs font-bold text-wood-900 dark:text-parchment-100 outline-none focus:border-brass-500 max-w-[200px] sm:max-w-xs truncate"></select>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="btn-ai-status" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-wood-950 border border-parchment-300 dark:border-wood-700 text-xs font-bold text-wood-800 dark:text-parchment-200">
+        <span id="ai-dot" class="w-2 h-2 rounded-full bg-brass-500"></span>
+        <span id="ai-lbl">AI Lokal</span>
+      </button>
+
+      <div class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-900 text-xs font-extrabold">
+        ❤️ <span id="pill-hp">100 HP</span>
       </div>
 
-      <div class="top-controls">
-        <select id="chapter-select" class="chapter-select" title="Pilih Bab Materi"></select>
-        <button class="icon-btn" id="btn-sfx" title="Suara RPG">🔊</button>
-        <button class="icon-btn" id="btn-ai" title="Status AI">
-          <span class="dot local" id="ai-dot"></span>
-          <span id="ai-lbl">AI Lokal</span>
-        </button>
+      <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-wood-900 dark:bg-brass-500 text-parchment-50 dark:text-wood-950 text-xs font-extrabold shadow-sm">
+        <i data-lucide="award" class="w-3.5 h-3.5 text-brass-400 dark:text-wood-950"></i>
+        <span id="pill-level">Lv 1 • 0 XP</span>
       </div>
+
+      <button id="btn-sfx" title="Suara RPG" class="p-2 rounded-full bg-white dark:bg-wood-950 border border-parchment-300 dark:border-wood-700 text-wood-800 dark:text-brass-400">
+        <i id="sfx-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+      </button>
+
+      <button id="btn-dark" title="Tema Gelap / Terang" class="p-2 rounded-full bg-white dark:bg-wood-950 border border-parchment-300 dark:border-wood-700 text-wood-800 dark:text-brass-400">
+        <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+      </button>
     </div>
   </header>
 
-  <nav class="nav-wrap">
-    <div class="nav-tabs">
-      <button class="nav-tab active" data-tab="materi">📚 Rak Materi</button>
-      <button class="nav-tab" data-tab="flashcard">🃏 Flashcard</button>
-      <button class="nav-tab" data-tab="pilgan">⚔️ Pilgan RPG</button>
-      <button class="nav-tab" data-tab="essay">✒️ Essay AI (200+)</button>
-      <button class="nav-tab" data-tab="sage">🕯️ Pustakawan AI</button>
-    </div>
+  <!-- APP BODY WITH SLIM LEFT RAIL -->
+  <div class="flex flex-1 min-h-[calc(100vh-4rem)]">
+    <aside class="hidden md:flex flex-col items-center w-[86px] shrink-0 bg-parchment-50/95 dark:bg-wood-900/95 border-r border-parchment-300/80 dark:border-wood-800 py-4 gap-1.5 sticky top-16 h-[calc(100vh-4rem)] z-30">
+      <button id="rail-materi" class="rail-btn"><i data-lucide="library" class="w-5 h-5"></i><span>Rak Kitab</span></button>
+      <button id="rail-flashcard" class="rail-btn"><i data-lucide="layers" class="w-5 h-5"></i><span>Flashcard</span></button>
+      <button id="rail-pilgan" class="rail-btn"><i data-lucide="swords" class="w-5 h-5"></i><span>Pilgan</span></button>
+      <button id="rail-essay" class="rail-btn"><i data-lucide="feather" class="w-5 h-5"></i><span>Essay 200+</span></button>
+      <div class="w-10 h-px bg-parchment-300 dark:bg-wood-800 my-1"></div>
+      <button id="rail-sage" class="rail-btn"><i data-lucide="sparkles" class="w-5 h-5"></i><span>Tanya AI</span></button>
+    </aside>
+
+    <main id="app-root" class="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6 pb-24 md:pb-10 max-w-6xl mx-auto w-full"></main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-parchment-50/95 dark:bg-wood-900/95 backdrop-blur border-t border-parchment-300 dark:border-wood-800 flex">
+    <button id="mob-materi"><i data-lucide="library" class="w-5 h-5"></i><span>Kitab</span></button>
+    <button id="mob-flashcard"><i data-lucide="layers" class="w-5 h-5"></i><span>Card</span></button>
+    <button id="mob-pilgan"><i data-lucide="swords" class="w-5 h-5"></i><span>Pilgan</span></button>
+    <button id="mob-essay"><i data-lucide="feather" class="w-5 h-5"></i><span>Essay</span></button>
+    <button id="mob-sage"><i data-lucide="sparkles" class="w-5 h-5"></i><span>Tanya AI</span></button>
   </nav>
 
-  <main class="container" id="app-root"></main>
-  <div class="toast-wrap" id="toast-wrap"></div>
+  <div id="toast-wrap" class="fixed bottom-20 md:bottom-6 right-5 z-50 flex flex-col gap-2"></div>
 
-  <div class="modal-bg" id="ai-modal">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 class="font-serif" style="color:var(--brass-bright); font-size:18px;">🔑 Kunci Gemini AI</h3>
-        <button class="icon-btn" id="modal-close">✕</button>
+  <!-- FALLBACK API KEY MODAL (ONLY IF OPENED OFFLINE WITHOUT NETLIFY ENV VAR) -->
+  <div id="ai-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm items-center justify-center p-4">
+    <div class="w-full max-w-md bg-parchment-50 dark:bg-wood-900 border-2 border-brass-500 rounded-3xl p-6 shadow-elevated space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif text-lg font-bold text-wood-950 dark:text-brass-400">🔑 Kunci Gemini AI (Opsional)</h3>
+        <button id="modal-close" class="p-1.5 rounded-lg hover:bg-parchment-200 dark:hover:bg-wood-800">✕</button>
       </div>
-      <p style="font-size:13px; color:var(--parchment-dim); margin-bottom:12px;">
-        Mode <strong>AI Lokal (RAG 7 Kitab PDF)</strong> sudah aktif otomatis. Masukkan Gemini API Key gratis dari <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--brass-bright);">Google AI Studio</a> jika ingin penilaian essay dan tanya-jawab menggunakan Gemini 2.5 Flash.
+      <p class="text-xs text-wood-700 dark:text-parchment-300 leading-relaxed">
+        Saat dibuka di Netlify dengan <code>GEMINI_API_KEY</code> terpasang, Gemini AI otomatis aktif tanpa perlu mengisi ini. Jika dibuka offline, kamu bisa tempel API Key di sini:
       </p>
-      <input type="password" id="api-key-input" class="chat-input" style="width:100%; margin-bottom:14px;" placeholder="AIzaSy..." autocomplete="off" />
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button class="btn wax" id="btn-del-key">Hapus</button>
-        <button class="btn gold" id="btn-save-key">Simpan Key</button>
+      <input id="api-key-input" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-wood-950 border border-parchment-300 dark:border-wood-700 text-sm outline-none focus:border-brass-500" />
+      <div class="flex justify-end gap-2">
+        <button id="btn-del-key" class="px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-bold">Hapus</button>
+        <button id="btn-save-key" class="btn-3d-gold px-4 py-2 rounded-xl bg-brass-400 text-wood-950 text-xs font-extrabold">Simpan</button>
       </div>
     </div>
   </div>
@@ -2602,7 +1799,7 @@ ${contextStr || 'Gunakan pengetahuan standar buku Pride, Hughes, & Kapoor - Foun
 
 const aiEngine = new AIEngine();
 
-const SAVE_KEY = 'pengbis_library_rpg_v2';
+const SAVE_KEY = 'pengbis_libris_v3';
 
 const defaultState = () => ({
   heroName: 'Cendekiawan FEB',
@@ -2611,6 +1808,7 @@ const defaultState = () => ({
   hp: 100,
   maxHp: 100,
   gold: 50,
+  streak: 1,
   masteredCards: {},
   defeatedBosses: {},
   essayDrafts: {},
@@ -2618,7 +1816,7 @@ const defaultState = () => ({
   chatHistory: [
     {
       role: 'sage',
-      text: '🕯️ **Selamat datang di Perpustakaan Tua Pengbis.**\nAku adalah Pustakawan Agung. Tanyakan teori, rumus, atau studi kasus dari 7 kitab Pengantar Bisnis (Bab 9–15: HRM, Motivasi, Pemasaran, Produk & Harga, Distribusi & Promosi, Media Sosial & e-Business, serta SIM & Akuntansi).',
+      text: '🕯️ **Selamat datang di Perpustakaan Tua Pengbis!**\nAku **Pustakawan Agung AI**. Tanyakan konsep teori, rumus, atau studi kasus dari 7 kitab Pengantar Bisnis (Bab 9–15: HRM/Taco Bell, Motivasi/Google, Pemasaran/Starbucks, Produk & Harga/Shinola, Distribusi & Promosi/Casper, Media Sosial & e-Business/Target, serta SIM & Akuntansi/Oracle).',
       citations: ['7 Kitab Pengbis']
     }
   ]
@@ -2658,10 +1856,10 @@ function reward(xp = 0, gold = 0, label = '') {
     up = true;
   }
   saveState();
-  renderTopBar();
+  renderHeader();
   if (up) {
     sfx.playLevelUp();
-    toast(`✨ Naik Level! Sekarang Lv.${state.level} — HP pulih penuh.`);
+    toast(`✨ Naik Level! Sekarang Lv.${state.level} — HP pulih penuh!`);
   } else if (xp || gold) {
     toast(`+${xp} XP • +${gold} Koin ${label ? `(${label})` : ''}`);
   }
@@ -2670,7 +1868,7 @@ function reward(xp = 0, gold = 0, label = '') {
 function toast(msg) {
   const wrap = document.getElementById('toast-wrap');
   const el = document.createElement('div');
-  el.className = 'toast';
+  el.className = 'px-4 py-2.5 rounded-xl bg-wood-900 dark:bg-wood-800 text-parchment-50 border border-brass-500/60 shadow-elevated text-xs font-bold animate-page-enter';
   el.textContent = msg;
   wrap.appendChild(el);
   setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 300); }, 3000);
@@ -2682,34 +1880,69 @@ function esc(s) {
 
 function md(s) {
   return esc(s)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold">$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>');
 }
 
-function renderTopBar() {
-  const rank = getHeroTitle(state.level);
-  document.getElementById('hero-mini').innerHTML =
-    `<span>Lv.<strong>${state.level}</strong> (${rank.title})</span> • <span>❤️ <strong>${state.hp}</strong></span> • <span>✨ <strong>${state.xp}/${xpNeed(state.level)}</strong> XP</span> • <span>🪙 <strong>${state.gold}</strong></span>`;
+function initTheme() {
+  const saved = localStorage.getItem('pengbis_theme');
+  if (saved === 'dark') document.documentElement.classList.add('dark');
+  else document.documentElement.classList.remove('dark');
+}
 
-  const sel = document.getElementById('chapter-select');
+function toggleDarkMode() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('pengbis_theme', isDark ? 'dark' : 'light');
+  sfx.playClick();
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderHeader() {
+  const rank = getHeroTitle(state.level);
+  document.getElementById('pill-hp').textContent = `${state.hp} HP`;
+  document.getElementById('pill-level').textContent = `Lv ${state.level} • ${state.xp} XP`;
+  document.getElementById('pill-level').title = `${rank.title} (${state.xp}/${xpNeed(state.level)} XP) • ${state.gold} Koin`;
+
+  const sel = document.getElementById('header-chapter-select');
   if (sel && sel.value !== activeRealmId) sel.value = activeRealmId;
 
-  document.getElementById('btn-sfx').textContent = sfx.enabled ? '🔊' : '🔇';
-  const dot = document.getElementById('ai-dot');
-  const lbl = document.getElementById('ai-lbl');
-  const aiBtn = document.getElementById('btn-ai');
+  const sfxIcon = document.getElementById('sfx-icon');
+  if (sfxIcon) sfxIcon.setAttribute('data-lucide', sfx.enabled ? 'volume-2' : 'volume-x');
+
+  const aiDot = document.getElementById('ai-dot');
+  const aiLbl = document.getElementById('ai-lbl');
+  const aiBtn = document.getElementById('btn-ai-status');
   if (aiEngine.serverAiAvailable) {
-    dot.className = 'dot live';
-    lbl.textContent = 'Gemini AI Aktif';
+    aiDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_6px_#10b981]';
+    aiLbl.textContent = 'Gemini AI';
+    aiBtn.title = 'Gemini AI aktif untuk semua pengunjung';
     aiBtn.style.cursor = 'default';
-    aiBtn.title = 'Gemini AI sudah aktif untuk semua pengunjung';
   } else if (aiEngine.isGeminiConnected()) {
-    dot.className = 'dot live';
-    lbl.textContent = 'Gemini AI 🔑';
+    aiDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+    aiLbl.textContent = 'Gemini AI';
   } else {
-    dot.className = 'dot local';
-    lbl.textContent = 'AI Lokal 🔑';
+    aiDot.className = 'w-2 h-2 rounded-full bg-brass-500';
+    aiLbl.textContent = 'AI Lokal';
   }
+
+  // Highlight active rail & mobile nav
+  ['materi', 'flashcard', 'pilgan', 'essay', 'sage'].forEach(t => {
+    const rail = document.getElementById(`rail-${t}`);
+    const mob = document.getElementById(`mob-${t}`);
+    const active = t === currentTab;
+    if (rail) {
+      rail.className = active
+        ? 'rail-btn w-[70px] py-2.5 rounded-2xl flex flex-col items-center gap-1 text-[11px] font-bold transition-all bg-wood-800 dark:bg-brass-500 text-parchment-50 dark:text-wood-950 shadow-sm'
+        : 'rail-btn w-[70px] py-2.5 rounded-2xl flex flex-col items-center gap-1 text-[11px] font-semibold transition-all text-wood-600 dark:text-parchment-300 hover:bg-parchment-200/70 dark:hover:bg-wood-800/70';
+    }
+    if (mob) {
+      mob.className = active
+        ? 'flex-1 py-2 flex flex-col items-center gap-0.5 text-[10px] font-extrabold text-wood-900 dark:text-brass-400'
+        : 'flex-1 py-2 flex flex-col items-center gap-0.5 text-[10px] font-semibold text-wood-500 dark:text-parchment-400';
+    }
+  });
+
+  if (window.lucide) lucide.createIcons();
 }
 
 function setRealm(realmId) {
@@ -2719,7 +1952,7 @@ function setRealm(realmId) {
   const r = getRealmById(realmId);
   activeEssayId = r.essays[0].id;
   if (currentTab === 'pilgan') startBattle(realmId);
-  renderTopBar();
+  renderHeader();
   renderMain();
 }
 
@@ -2730,12 +1963,12 @@ function switchTab(tab, realmId = null) {
   const r = getRealmById(activeRealmId);
   if (!r.essays.some(e => e.id === activeEssayId)) activeEssayId = r.essays[0].id;
   if (tab === 'pilgan' && (!battle || battle.realmId !== activeRealmId)) startBattle(activeRealmId);
-  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  renderTopBar();
+  renderHeader();
   renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ==================== TAB 1: RAK BUKU & MATERI ====================
+// ==================== TAB 1: RAK KITAB & CODEX ====================
 function viewMateri() {
   const r = getRealmById(activeRealmId);
   const totalFc = REALMS.reduce((a, x) => a + x.flashcards.length, 0);
@@ -2744,52 +1977,124 @@ function viewMateri() {
   const doneEssay = Object.keys(state.essayGrades).length;
 
   return `
-    <div class="tome-panel">
-      <div class="panel-head">
-        <div>
-          <h1 class="panel-title">📚 Rak Kitab Pengantar Bisnis</h1>
-          <p class="panel-sub">Pilih salah satu dari 7 kitab di bawah untuk membaca ringkasan, lalu lanjut ke Flashcard, Pilgan RPG, atau Essay AI.</p>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn" data-go="flashcard">🃏 Flashcard</button>
-          <button class="btn gold" data-go="pilgan">⚔️ Mulai Pilgan</button>
-          <button class="btn forest" data-go="essay">✒️ Tulis Essay</button>
-        </div>
-      </div>
-
-      <div class="status-strip">
-        <div class="status-badge">🃏 Flashcard Dikuasai: <strong>${doneFc}/${totalFc}</strong></div>
-        <div class="status-badge">⚔️ Penjaga Kitab Dikalahkan: <strong>${doneBoss}/7</strong></div>
-        <div class="status-badge">✒️ Essay Dinilai AI: <strong>${doneEssay}/21</strong></div>
-      </div>
-
-      <div class="books-grid">
-        ${REALMS.map(item => {
-          const fcOk = item.flashcards.filter(c => state.masteredCards[c.id]).length;
-          const bossOk = state.defeatedBosses[item.id];
-          const esOk = item.essays.filter(e => state.essayGrades[e.id]).length;
-          return `
-            <div class="book-card ${item.id === activeRealmId ? 'selected' : ''}" data-pick-book="${item.id}">
-              <div class="book-chap">${item.icon} ${item.chapter} ${bossOk ? '• ✓ Lulus' : ''}</div>
-              <div class="book-name">${esc(item.subtitle)}</div>
-              <div class="book-meta">
-                <span>🃏 ${fcOk}/${item.flashcards.length}</span>
-                <span>⚔️ ${bossOk ? `${bossOk.bestScore}/${bossOk.total}` : 'Belum'}</span>
-                <span>✒️ ${esOk}/3 Essay</span>
-              </div>
+    <div class="max-w-5xl mx-auto space-y-6 animate-page-enter">
+      <!-- Hero Banner with Floating Library Owl Mascot -->
+      <div class="bg-gradient-to-br from-wood-950 via-wood-900 to-wood-800 text-parchment-50 rounded-3xl p-6 sm:p-7 shadow-elevated relative overflow-hidden border border-brass-500/30">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div class="space-y-2.5 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brass-500/20 border border-brass-400/30 text-brass-300 text-[11px] font-extrabold uppercase tracking-wider">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Perpustakaan Tua RPG • 7 Kitab Pengantar Bisnis
+            </span>
+            <h1 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">
+              Kuasai 7 Kitab <span class="text-brass-400">Pengantar Bisnis</span> dengan Gaya RPG
+            </h1>
+            <p class="text-sm text-parchment-200/90 leading-relaxed">
+              Pilih kitab di rak bawah untuk membaca ringkasan materi, hafalkan <strong>70 Flashcards</strong>, taklukkan 7 penjaga kitab di <strong>Pilgan RPG</strong>, lulus <strong>Essay AI (min. 200 kata)</strong>, dan diskusi langsung bersama <strong>Pustakawan Agung AI</strong>.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button data-go="pilgan" class="btn-3d-gold px-4 py-2 rounded-xl bg-brass-400 hover:bg-brass-500 text-wood-950 text-xs font-extrabold flex items-center gap-2">
+                <i data-lucide="swords" class="w-3.5 h-3.5"></i> Mulai Ujian Pilgan
+              </button>
+              <button data-go="essay" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-parchment-50 flex items-center gap-2 transition-colors">
+                <i data-lucide="feather" class="w-3.5 h-3.5 text-brass-400"></i> Tulis Essay (200+ Kata)
+              </button>
+              <button data-go="sage" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-parchment-50 flex items-center gap-2 transition-colors">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brass-400"></i> Tanya Pustakawan AI
+              </button>
             </div>
-          `;
-        }).join('')}
+          </div>
+
+          <!-- Floating Ancient Library Owl Mascot -->
+          <div class="hidden md:flex shrink-0 items-center justify-center">
+            <div class="w-32 h-32 rounded-3xl bg-parchment-50/5 border border-brass-400/25 flex items-center justify-center animate-float-owl">
+              <svg viewBox="0 0 120 120" class="w-28 h-28">
+                <ellipse cx="60" cy="68" rx="34" ry="38" fill="#3b2818" stroke="#d4a34a" stroke-width="2"/>
+                <ellipse cx="60" cy="76" rx="22" ry="24" fill="#f5ecd7" opacity="0.95"/>
+                <path d="M26 38 L60 20 L94 38 L60 50 Z" fill="#d4a34a"/>
+                <rect x="44" y="42" width="32" height="8" rx="3" fill="#1c140e"/>
+                <line x1="88" y1="38" x2="94" y2="56" stroke="#d4a34a" stroke-width="2.5"/>
+                <circle cx="94" cy="58" r="3.5" fill="#d4a34a"/>
+                <circle cx="46" cy="58" r="11" fill="#fffaf0" stroke="#1c140e" stroke-width="2.5"/>
+                <circle cx="74" cy="58" r="11" fill="#fffaf0" stroke="#1c140e" stroke-width="2.5"/>
+                <line x1="57" y1="58" x2="63" y2="58" stroke="#d4a34a" stroke-width="2.5"/>
+                <circle cx="47" cy="58" r="4.5" fill="#1c140e"/>
+                <circle cx="73" cy="58" r="4.5" fill="#1c140e"/>
+                <circle cx="49" cy="56" r="1.5" fill="#FFFFFF"/>
+                <circle cx="75" cy="56" r="1.5" fill="#FFFFFF"/>
+                <polygon points="60,64 55,72 65,72" fill="#d4a34a"/>
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="codex-reader">
-        <h3>📜 ${r.chapter}: ${esc(r.subtitle)}</h3>
-        <div class="codex-case"><strong>Studi Kasus Utama:</strong> ${esc(r.caseStudy)}</div>
-        <div class="codex-sections">
+      <!-- Compact Progress Row -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white dark:bg-wood-900 rounded-2xl border border-parchment-300 dark:border-wood-800 p-4 shadow-soft">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-wood-500 dark:text-parchment-400">Flashcard</div>
+          <div class="text-xl font-extrabold text-wood-900 dark:text-parchment-50 mt-0.5">${doneFc} <span class="text-xs font-semibold text-wood-500">/ ${totalFc}</span></div>
+        </div>
+        <div class="bg-white dark:bg-wood-900 rounded-2xl border border-parchment-300 dark:border-wood-800 p-4 shadow-soft">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-wood-500 dark:text-parchment-400">Penjaga Kitab</div>
+          <div class="text-xl font-extrabold text-wood-900 dark:text-parchment-50 mt-0.5">${doneBoss} <span class="text-xs font-semibold text-wood-500">/ 7 Lulus</span></div>
+        </div>
+        <div class="bg-white dark:bg-wood-900 rounded-2xl border border-parchment-300 dark:border-wood-800 p-4 shadow-soft">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-wood-500 dark:text-parchment-400">Essay AI (200+)</div>
+          <div class="text-xl font-extrabold text-wood-900 dark:text-parchment-50 mt-0.5">${doneEssay} <span class="text-xs font-semibold text-wood-500">/ 21 Dinilai</span></div>
+        </div>
+      </div>
+
+      <!-- 7 Kitab Shelf -->
+      <div>
+        <h2 class="font-serif text-lg font-bold text-wood-900 dark:text-parchment-100 mb-3 flex items-center gap-2">
+          <i data-lucide="library" class="w-4 h-4 text-brass-600 dark:text-brass-400"></i> Pilih Kitab di Rak Perpustakaan
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          ${REALMS.map(item => {
+            const selected = item.id === activeRealmId;
+            const fcOk = item.flashcards.filter(c => state.masteredCards[c.id]).length;
+            const bossOk = state.defeatedBosses[item.id];
+            const esOk = item.essays.filter(e => state.essayGrades[e.id]).length;
+            return `
+              <button data-pick-book="${item.id}" class="text-left rounded-2xl p-4 border-2 transition-all ${selected
+                ? 'bg-parchment-100 dark:bg-wood-800 border-brass-500 shadow-soft'
+                : 'bg-white dark:bg-wood-900/90 border-parchment-300/80 dark:border-wood-800 hover:border-brass-400'}">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-brass-700 dark:text-brass-400">${item.icon} ${item.chapter}</span>
+                  ${bossOk ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">✓ Lulus</span>' : ''}
+                </div>
+                <div class="font-serif font-bold text-base text-wood-950 dark:text-parchment-50 leading-snug mb-2">${esc(item.subtitle)}</div>
+                <div class="flex items-center gap-3 text-[11px] font-semibold text-wood-500 dark:text-parchment-400">
+                  <span>🃏 ${fcOk}/${item.flashcards.length}</span>
+                  <span>⚔️ ${bossOk ? `${bossOk.bestScore}/${bossOk.total}` : 'Belum'}</span>
+                  <span>✒️ ${esOk}/3</span>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <!-- Parchment Codex Reader -->
+      <div class="bg-parchment-50 dark:bg-wood-900 rounded-3xl border-2 border-brass-400/50 dark:border-brass-500/30 p-6 shadow-soft space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-parchment-300 dark:border-wood-800">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brass-700 dark:text-brass-400">${r.icon} Ringkasan Kitab Aktif • ${r.chapter}</span>
+            <h3 class="font-serif text-2xl font-bold text-wood-950 dark:text-parchment-50">${esc(r.subtitle)}</h3>
+            <p class="text-xs text-wood-600 dark:text-parchment-300 mt-1"><strong>Studi Kasus:</strong> ${esc(r.caseStudy)}</p>
+          </div>
+          <div class="flex gap-2">
+            <button data-go="flashcard" class="btn-3d-wood px-3.5 py-2 rounded-xl bg-wood-800 text-parchment-50 text-xs font-bold">🃏 Latihan Flashcard</button>
+            <button data-go="pilgan" class="btn-3d-gold px-3.5 py-2 rounded-xl bg-brass-400 text-wood-950 text-xs font-extrabold">⚔️ Pilgan</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           ${r.codex.map(sec => `
-            <div class="codex-sec">
-              <h4>${esc(sec.title)}</h4>
-              <ul>${sec.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>
+            <div class="bg-white/85 dark:bg-wood-950/60 rounded-2xl border border-parchment-300/80 dark:border-wood-800 p-4">
+              <h4 class="font-serif font-bold text-sm text-brass-700 dark:text-brass-400 mb-2">${esc(sec.title)}</h4>
+              <ul class="list-disc pl-4 space-y-1.5 text-xs sm:text-[13px] text-wood-800 dark:text-parchment-200 leading-relaxed">
+                ${sec.points.map(p => `<li>${esc(p)}</li>`).join('')}
+              </ul>
             </div>
           `).join('')}
         </div>
@@ -2804,47 +2109,47 @@ function viewFlashcard() {
   const deck = r.flashcards;
   if (fcIndex >= deck.length) fcIndex = 0;
   const card = deck[fcIndex];
-  const masteredCount = deck.filter(c => state.masteredCards[c.id]).length;
+  const mastered = deck.filter(c => state.masteredCards[c.id]).length;
 
   return `
-    <div class="tome-panel">
-      <div class="panel-head">
+    <div class="max-w-2xl mx-auto space-y-5 animate-page-enter">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="panel-title">🃏 Kartu Hafalan — ${r.chapter}: ${esc(r.subtitle)}</h2>
-          <p class="panel-sub">Klik kartu (atau tekan Spasi) untuk membalik halaman perkamen.</p>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-brass-700 dark:text-brass-400">${r.icon} ${r.chapter}</span>
+          <h2 class="font-serif text-2xl font-bold text-wood-950 dark:text-parchment-50">Flashcard ${esc(r.subtitle)}</h2>
         </div>
-        <button class="btn" id="fc-shuffle">🔀 Acak Urutan</button>
+        <button id="fc-shuffle" class="px-3.5 py-2 rounded-xl bg-white dark:bg-wood-900 border border-parchment-300 dark:border-wood-700 text-xs font-bold text-wood-800 dark:text-parchment-200 hover:border-brass-500">🔀 Acak Kartu</button>
       </div>
 
-      <div class="fc-wrap">
-        <div class="fc-top">
-          <span>Kartu <strong>${fcIndex + 1} / ${deck.length}</strong></span>
-          <span>Dikuasai di bab ini: <strong style="color:var(--brass-bright);">${masteredCount} / ${deck.length}</strong></span>
-        </div>
+      <div class="flex items-center justify-between text-xs font-semibold text-wood-600 dark:text-parchment-400">
+        <span>Kartu <strong>${fcIndex + 1} / ${deck.length}</strong></span>
+        <span>Dikuasai: <strong class="text-emerald-700 dark:text-emerald-400">${mastered}/${deck.length}</strong></span>
+      </div>
 
-        <div class="fc-scene" id="fc-scene">
-          <div class="fc-card ${fcFlipped ? 'flipped' : ''}" id="fc-card">
-            <div class="fc-face fc-front">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span class="fc-pill">Pertanyaan • ${esc(card.tag)}</span>
-                ${state.masteredCards[card.id] ? '<span class="fc-pill" style="background:rgba(53,105,75,0.2);color:#1f5135;">✓ Dikuasai</span>' : ''}
-              </div>
-              <div class="fc-text">${esc(card.front)}</div>
-              <div class="fc-foot">Klik kartu untuk melihat jawaban</div>
+      <div id="fc-scene" class="perspective-1000 h-72 cursor-pointer select-none">
+        <div id="fc-card" class="relative w-full h-full transform-style-3d ${fcFlipped ? 'rotate-y-180' : ''}">
+          <!-- Front -->
+          <div class="absolute inset-0 backface-hidden rounded-3xl bg-parchment-50 dark:bg-wood-900 border-2 border-brass-500/60 shadow-elevated p-7 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-brass-100 dark:bg-brass-500/20 text-brass-800 dark:text-brass-300 text-[11px] font-bold">${esc(card.tag)}</span>
+              ${state.masteredCards[card.id] ? '<span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">✓ Dikuasai</span>' : ''}
             </div>
-            <div class="fc-face fc-back">
-              <span class="fc-pill">Jawaban Kitab</span>
-              <div class="fc-text">${esc(card.back)}</div>
-              <div class="fc-foot">Klik lagi untuk kembali</div>
-            </div>
+            <div class="font-serif text-xl sm:text-2xl font-bold text-center text-wood-950 dark:text-parchment-50 leading-snug">${esc(card.front)}</div>
+            <div class="text-center text-xs text-wood-500 dark:text-parchment-400">Klik kartu atau tekan Spasi untuk membalik</div>
+          </div>
+          <!-- Back -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-wood-900 dark:bg-wood-800 border-2 border-brass-400 shadow-elevated p-7 flex flex-col justify-between text-parchment-50">
+            <span class="self-start px-3 py-1 rounded-full bg-brass-500/25 text-brass-300 text-[11px] font-bold">📜 Jawaban Kitab</span>
+            <div class="text-sm sm:text-base text-center text-parchment-100 leading-relaxed">${esc(card.back)}</div>
+            <div class="text-center text-xs text-parchment-400">Klik lagi untuk kembali ke pertanyaan</div>
           </div>
         </div>
+      </div>
 
-        <div class="fc-actions">
-          <button class="btn" id="fc-prev">← Sebelumnya</button>
-          <button class="btn forest" id="fc-ok">✓ Dikuasai (+15 XP)</button>
-          <button class="btn" id="fc-next">Berikutnya →</button>
-        </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <button id="fc-prev" class="px-4 py-2.5 rounded-xl bg-white dark:bg-wood-900 border border-parchment-300 dark:border-wood-700 text-xs font-bold">← Sebelumnya</button>
+        <button id="fc-ok" class="btn-3d-gold px-5 py-2.5 rounded-xl bg-brass-400 text-wood-950 text-xs font-extrabold">✓ Dikuasai (+15 XP)</button>
+        <button id="fc-next" class="px-4 py-2.5 rounded-xl bg-white dark:bg-wood-900 border border-parchment-300 dark:border-wood-700 text-xs font-bold">Berikutnya →</button>
       </div>
     </div>
   `;
@@ -2874,66 +2179,69 @@ function viewPilgan() {
   const bossPct = Math.max(0, Math.round((battle.bossHp / battle.bossMaxHp) * 100));
 
   return `
-    <div class="tome-panel">
-      <div class="panel-head">
+    <div class="max-w-3xl mx-auto space-y-5 animate-page-enter">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="panel-title">⚔️ Ujian Pilgan — ${r.chapter}: ${esc(r.subtitle)}</h2>
-          <p class="panel-sub">Jawab dengan tepat untuk menaklukkan penjaga kitab <strong>${esc(r.bossName)}</strong>.</p>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-brass-700 dark:text-brass-400">${r.icon} ${r.chapter} • Ujian Penjaga Kitab</span>
+          <h2 class="font-serif text-2xl font-bold text-wood-950 dark:text-parchment-50">${esc(r.subtitle)}</h2>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn forest" id="btn-heal" ${state.gold < 20 || state.hp >= state.maxHp ? 'disabled' : ''}>🍵 Ramuan +30 HP (20 Koin)</button>
-          <button class="btn" id="btn-restart-battle">🔄 Ulangi</button>
+        <div class="flex gap-2">
+          <button id="btn-heal" ${state.gold < 20 || state.hp >= state.maxHp ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 text-white text-xs font-bold">🍵 Ramuan +30 HP (20 Koin)</button>
+          <button id="btn-restart-battle" class="px-3.5 py-2 rounded-xl bg-white dark:bg-wood-900 border border-parchment-300 dark:border-wood-700 text-xs font-bold">🔄 Ulangi</button>
         </div>
       </div>
 
-      <div class="arena-bar">
+      <!-- Compact RPG Battle Bar -->
+      <div class="bg-wood-900 text-parchment-50 rounded-2xl p-4 sm:p-5 border border-brass-500/40 shadow-soft grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-4 items-center">
         <div>
-          <div class="bar-label"><span>🛡️ ${esc(state.heroName)}</span><span>${state.hp}/${state.maxHp} HP</span></div>
-          <div class="track"><div class="fill" style="width:${heroPct}%; background:#3d7a57;"></div></div>
+          <div class="flex justify-between text-xs font-bold mb-1.5"><span>🛡️ ${esc(state.heroName)}</span><span>${state.hp}/${state.maxHp} HP</span></div>
+          <div class="h-2.5 rounded-full bg-wood-950 overflow-hidden"><div class="h-full bg-emerald-500 transition-all duration-300" style="width:${heroPct}%"></div></div>
         </div>
-        <div class="boss-emblem" id="boss-emblem" title="${esc(r.bossName)}">${r.icon}</div>
+        <div id="boss-emblem" class="w-14 h-14 mx-auto rounded-2xl bg-wood-800 border-2 border-brass-400 flex items-center justify-center text-2xl shadow-sm">${r.icon}</div>
         <div>
-          <div class="bar-label"><span>🐉 ${esc(r.bossName)}</span><span>${battle.bossHp}/${battle.bossMaxHp} HP</span></div>
-          <div class="track"><div class="fill" style="width:${bossPct}%; background:#a63838;"></div></div>
+          <div class="flex justify-between text-xs font-bold mb-1.5"><span class="text-rose-300">🐉 ${esc(r.bossName)}</span><span>${battle.bossHp}/${battle.bossMaxHp} HP</span></div>
+          <div class="h-2.5 rounded-full bg-wood-950 overflow-hidden"><div class="h-full bg-rose-600 transition-all duration-300" style="width:${bossPct}%"></div></div>
         </div>
       </div>
 
       ${state.hp <= 0 ? `
-        <div class="q-card" style="text-align:center; padding:30px;">
-          <h3 class="font-serif" style="color:#fca5a5; margin-bottom:8px;">Energi Habis</h3>
-          <p style="color:var(--ink-muted); margin-bottom:16px;">Beristirahat sejenak di ruang baca untuk memulihkan HP secara gratis.</p>
-          <button class="btn gold" id="btn-revive">✨ Pulihkan HP & Coba Lagi</button>
+        <div class="bg-white dark:bg-wood-900 rounded-3xl border border-rose-300 dark:border-rose-900 p-8 text-center space-y-3 shadow-soft">
+          <div class="text-4xl">🕯️</div>
+          <h3 class="font-serif text-xl font-bold text-rose-700 dark:text-rose-300">Energi Habis</h3>
+          <p class="text-sm text-wood-600 dark:text-parchment-300">Beristirahat sejenak di ruang baca untuk memulihkan HP secara gratis.</p>
+          <button id="btn-revive" class="btn-3d-gold px-5 py-2.5 rounded-xl bg-brass-400 text-wood-950 text-xs font-extrabold">✨ Pulihkan HP & Coba Lagi</button>
         </div>
       ` : battle.finished ? `
-        <div class="q-card" style="text-align:center; padding:30px;">
-          <div style="font-size:40px; margin-bottom:6px;">${battle.correct >= 5 ? '🏆' : '📖'}</div>
-          <h3 class="font-serif" style="color:var(--brass-bright); font-size:21px; margin-bottom:6px;">
-            ${battle.correct >= 5 ? `Penjaga Kitab ${esc(r.bossName)} Berhasil Ditaklukkan!` : 'Ujian Selesai'}
+        <div class="bg-white dark:bg-wood-900 rounded-3xl border-2 border-brass-400 p-8 text-center space-y-3 shadow-elevated">
+          <div class="text-5xl">${battle.correct >= 5 ? '🏆' : '📖'}</div>
+          <h3 class="font-serif text-2xl font-bold text-wood-950 dark:text-brass-400">
+            ${battle.correct >= 5 ? `${esc(r.bossName)} Berhasil Ditaklukkan!` : 'Ujian Selesai'}
           </h3>
-          <p style="color:var(--parchment-dim); margin-bottom:18px;">
-            Skor benar: <strong>${battle.correct} / ${battle.questions.length}</strong> (${Math.round((battle.correct/battle.questions.length)*100)}%)
+          <p class="text-sm text-wood-700 dark:text-parchment-200">
+            Skor Benar: <strong>${battle.correct} / ${battle.questions.length}</strong> (${Math.round((battle.correct/battle.questions.length)*100)}%)
           </p>
-          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-            <button class="btn" id="btn-restart-battle-2">🔄 Ulangi Pilgan</button>
-            <button class="btn gold" data-go="essay">✒️ Lanjut ke Essay AI (200+ Kata)</button>
+          <div class="flex justify-center gap-3 pt-2 flex-wrap">
+            <button id="btn-restart-battle-2" class="px-4 py-2.5 rounded-xl bg-parchment-100 dark:bg-wood-800 border border-parchment-300 dark:border-wood-700 text-xs font-bold">🔄 Ulangi Pilgan</button>
+            <button data-go="essay" class="btn-3d-gold px-5 py-2.5 rounded-xl bg-brass-400 text-wood-950 text-xs font-extrabold">✒️ Lanjut Essay AI (200+ Kata)</button>
           </div>
         </div>
       ` : `
-        <div class="q-card">
-          <div style="font-size:12px; color:var(--brass-bright); font-weight:700; margin-bottom:10px;">
-            Soal ${battle.idx + 1} dari ${battle.questions.length} • Benar: ${battle.correct}
+        <div class="bg-white dark:bg-wood-900 rounded-3xl border border-parchment-300 dark:border-wood-800 p-6 shadow-soft space-y-4">
+          <div class="flex justify-between text-xs font-bold text-brass-700 dark:text-brass-400">
+            <span>SOAL ${battle.idx + 1} DARI ${battle.questions.length}</span>
+            <span>Benar: ${battle.correct}</span>
           </div>
-          <div class="q-text">${esc(q.q)}</div>
-          <div class="opt-grid">
+          <div class="font-serif text-lg sm:text-xl font-bold text-wood-950 dark:text-parchment-50 leading-snug">${esc(q.q)}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${q.options.map((opt, i) => {
-              let cls = '';
+              let cls = 'bg-parchment-50/70 dark:bg-wood-950/60 border-parchment-300 dark:border-wood-800 hover:border-brass-500 text-wood-900 dark:text-parchment-100';
               if (battle.answered) {
-                if (i === q.answer) cls = 'correct';
-                else if (i === battle.picked) cls = 'wrong';
+                if (i === q.answer) cls = 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-500 text-emerald-950 dark:text-emerald-200';
+                else if (i === battle.picked) cls = 'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-950 dark:text-rose-200';
               }
               return `
-                <button class="opt-btn ${cls}" data-opt="${i}" ${battle.answered ? 'disabled' : ''}>
-                  <span class="opt-key">${String.fromCharCode(65 + i)}</span>
+                <button data-opt="${i}" ${battle.answered ? 'disabled' : ''} class="text-left p-3.5 rounded-2xl border-2 text-sm font-medium flex items-start gap-3 transition-all ${cls}">
+                  <span class="w-6 h-6 rounded-lg bg-brass-200/70 dark:bg-brass-500/20 text-brass-900 dark:text-brass-300 font-extrabold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span>
                   <span>${esc(opt)}</span>
                 </button>
               `;
@@ -2941,11 +2249,11 @@ function viewPilgan() {
           </div>
 
           ${battle.answered ? `
-            <div class="explain-box">
-              <strong>${battle.picked === q.answer ? '✓ Jawaban Tepat! (-100 HP Boss)' : '✗ Kurang Tepat (-20 HP Hero)'}</strong>
-              <p style="margin-top:4px;">${esc(q.explanation)}</p>
-              <div style="margin-top:12px; text-align:right;">
-                <button class="btn gold" id="btn-next-q">${battle.idx + 1 < battle.questions.length ? 'Soal Berikutnya →' : 'Lihat Hasil →'}</button>
+            <div class="p-4 rounded-2xl bg-parchment-100/90 dark:bg-wood-950 border-l-4 border-brass-500 text-sm text-wood-800 dark:text-parchment-200 space-y-2">
+              <div class="font-bold">${battle.picked === q.answer ? '✓ Tepat! (-100 HP Boss)' : '✗ Kurang Tepat (-20 HP Hero)'}</div>
+              <p class="text-xs sm:text-sm leading-relaxed">${esc(q.explanation)}</p>
+              <div class="text-right pt-1">
+                <button id="btn-next-q" class="btn-3d-gold px-5 py-2 rounded-xl bg-brass-400 text-wood-950 text-xs font-extrabold">${battle.idx + 1 < battle.questions.length ? 'Soal Berikutnya →' : 'Lihat Hasil →'}</button>
               </div>
             </div>
           ` : ''}
@@ -2967,152 +2275,157 @@ function viewEssay() {
   const grade = state.essayGrades[eq.id];
 
   return `
-    <div class="tome-panel">
-      <div class="panel-head">
+    <div class="max-w-4xl mx-auto space-y-5 animate-page-enter">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="panel-title">✒️ Jurnal Essay AI — ${r.chapter}: ${esc(r.subtitle)}</h2>
-          <p class="panel-sub">Minimal <strong>200 kata per soal</strong>. Jawaban otomatis diperiksa oleh AI (${aiEngine.getModeLabel()}).</p>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-brass-700 dark:text-brass-400">${r.icon} ${r.chapter} • Minimal 200 Kata per Soal</span>
+          <h2 class="font-serif text-2xl font-bold text-wood-950 dark:text-parchment-50">Jurnal Essay AI — ${esc(r.subtitle)}</h2>
         </div>
-        ${aiEngine.serverAiAvailable ? '' : `<button class="btn" id="essay-key-btn">🔑 ${aiEngine.isGeminiConnected() ? 'Gemini AI Aktif' : 'Hubungkan Gemini Key'}</button>`}
+        <span class="px-3 py-1 rounded-full bg-parchment-100 dark:bg-wood-900 border border-brass-400/40 text-xs font-bold text-wood-700 dark:text-brass-300">
+          ${aiEngine.getModeLabel()}
+        </span>
       </div>
 
-      <div class="essay-tabs">
+      <!-- 3 Essay Question Pills -->
+      <div class="flex flex-wrap gap-2">
         ${r.essays.map((item, idx) => {
           const g = state.essayGrades[item.id];
+          const active = item.id === eq.id;
           return `
-            <button class="essay-tab ${item.id === eq.id ? 'active' : ''}" data-pick-essay="${item.id}">
-              Soal ${idx + 1}: ${esc(item.title)} ${g ? `(${g.rank} • ${g.score})` : ''}
+            <button data-pick-essay="${item.id}" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition-all ${active
+              ? 'bg-wood-900 dark:bg-brass-400 text-parchment-50 dark:text-wood-950 border-wood-900 dark:border-brass-400'
+              : 'bg-white dark:bg-wood-900 text-wood-700 dark:text-parchment-200 border-parchment-300 dark:border-wood-800 hover:border-brass-400'}">
+              Soal ${idx + 1}: ${esc(item.title)} ${g ? `• Rank ${g.rank} (${g.score})` : ''}
             </button>
           `;
         }).join('')}
       </div>
 
-      <div class="essay-prompt">
-        <div style="font-size:11.5px; color:var(--brass-bright); font-weight:700; margin-bottom:4px;">PERTANYAAN ESSAY (MINIMAL ${minW} KATA)</div>
-        <div style="font-size:15px; color:var(--parchment);">${esc(eq.prompt)}</div>
-      </div>
-
-      <textarea id="essay-input" class="essay-paper" placeholder="Tuliskan uraian essay Anda di atas lembaran ini (minimal 200 kata)... Draft otomatis tersimpan.">${esc(draft)}</textarea>
-
-      <div class="wc-box">
-        <div class="wc-top">
-          <span id="wc-text" style="color:${wc >= minW ? '#4ade80' : wc >= 120 ? '#e3b967' : '#fca5a5'};">
-            ${wc >= minW ? `✓ Syarat terpenuhi (${wc} / ${minW} kata)` : `${wc} / ${minW} kata — Kurang ${minW - wc} kata lagi`}
-          </span>
-          <span style="font-size:11.5px; color:var(--ink-muted);">Tersimpan otomatis</span>
+      <!-- Prompt & Parchment Writing Card -->
+      <div class="bg-white dark:bg-wood-900 rounded-3xl border border-parchment-300 dark:border-wood-800 p-6 shadow-soft space-y-4">
+        <div class="p-4 rounded-2xl bg-parchment-100/80 dark:bg-wood-950/70 border-l-4 border-brass-500">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-brass-700 dark:text-brass-400 mb-1">Pertanyaan Essay (Min. ${minW} Kata)</div>
+          <div class="font-serif text-base sm:text-lg font-semibold text-wood-950 dark:text-parchment-50 leading-relaxed">${esc(eq.prompt)}</div>
         </div>
-        <div class="track">
-          <div class="fill" id="wc-bar" style="width:${pct}%; background:${wc >= minW ? '#3d7a57' : wc >= 120 ? '#c99a49' : '#9e3333'};"></div>
+
+        <textarea id="essay-input" rows="10" placeholder="Tuliskan jawaban essay analitis Anda di lembaran ini (minimal 200 kata)... Draft tersimpan otomatis." class="w-full rounded-2xl p-4 sm:p-5 bg-parchment-50 dark:bg-wood-950 text-wood-950 dark:text-parchment-50 border-2 border-parchment-300 dark:border-wood-700 focus:border-brass-500 outline-none text-sm leading-7 resize-y">${esc(draft)}</textarea>
+
+        <!-- Live Word Counter -->
+        <div class="p-3.5 rounded-2xl bg-parchment-100/70 dark:bg-wood-950/80 border border-parchment-300 dark:border-wood-800 space-y-2">
+          <div class="flex justify-between items-center text-xs font-bold">
+            <span id="wc-text" class="${wc >= minW ? 'text-emerald-700 dark:text-emerald-400' : wc >= 120 ? 'text-amber-700 dark:text-brass-400' : 'text-rose-700 dark:text-rose-400'}">
+              ${wc >= minW ? `✓ Syarat terpenuhi (${wc} / ${minW} kata)` : `${wc} / ${minW} kata — Kurang ${minW - wc} kata lagi`}
+            </span>
+            <span class="text-wood-500 dark:text-parchment-400 font-medium">Auto-save aktif</span>
+          </div>
+          <div class="h-2 rounded-full bg-parchment-300/70 dark:bg-wood-800 overflow-hidden">
+            <div id="wc-bar" class="h-full transition-all duration-200 ${wc >= minW ? 'bg-emerald-600' : wc >= 120 ? 'bg-brass-500' : 'bg-rose-600'}" style="width:${pct}%"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button id="btn-ask-outline" class="px-4 py-2.5 rounded-xl bg-parchment-100 dark:bg-wood-800 border border-parchment-300 dark:border-wood-700 text-xs font-bold text-wood-800 dark:text-parchment-100">🕯️ Minta Kerangka ke Pustakawan AI</button>
+          <button id="btn-grade-essay" ${wc < minW || isGrading ? 'disabled' : ''} class="btn-3d-gold px-5 py-2.5 rounded-xl bg-brass-400 hover:bg-brass-500 disabled:opacity-45 text-wood-950 text-xs font-extrabold">
+            ${isGrading ? '⏳ AI Sedang Memeriksa Essay...' : wc < minW ? `🔒 Minimal 200 Kata (${wc}/200)` : '✒️ Periksa Jawaban dengan AI'}
+          </button>
         </div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-        <button class="btn" id="btn-ask-outline">🕯️ Minta Kerangka ke Pustakawan AI</button>
-        <button class="btn gold" id="btn-grade-essay" ${wc < minW || isGrading ? 'disabled' : ''}>
-          ${isGrading ? '⏳ AI Sedang Memeriksa...' : wc < minW ? `🔒 Minimal 200 Kata (${wc}/200)` : '✒️ Periksa Essay dengan AI'}
-        </button>
-      </div>
-
-      ${grade ? renderGradeBox(grade) : ''}
+      ${grade ? renderGradeCard(grade) : ''}
     </div>
   `;
 }
 
-function renderGradeBox(g) {
+function renderGradeCard(g) {
   const b = g.breakdown || {};
   return `
-    <div class="grade-box">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
-        <div style="display:flex; align-items:center; gap:14px;">
-          <div class="rank-seal">${esc(g.rank)}</div>
+    <div class="bg-white dark:bg-wood-900 rounded-3xl border-2 border-brass-500 p-6 shadow-elevated space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-parchment-200 dark:border-wood-800">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-gradient-to-br from-rose-700 to-rose-900 border-2 border-brass-400 text-parchment-50 font-serif text-2xl font-extrabold flex items-center justify-center shadow">${esc(g.rank)}</div>
           <div>
-            <div style="font-size:12px; color:var(--brass-bright); font-weight:700;">HASIL PENILAIAN AI (${g.mode === 'gemini' ? 'Gemini AI Live' : 'Rubrik Lokal RAG'})</div>
-            <div style="font-size:24px; font-weight:800;">${g.score} <span style="font-size:14px; color:var(--ink-muted);">/ 100 (${g.wordCount} kata)</span></div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-brass-700 dark:text-brass-400">Hasil Penilaian AI • ${g.mode === 'gemini' ? 'Gemini AI Live' : 'Rubrik Lokal RAG'}</div>
+            <div class="text-2xl font-extrabold text-wood-950 dark:text-parchment-50">${g.score} <span class="text-sm font-semibold text-wood-500">/ 100 (${g.wordCount} kata)</span></div>
           </div>
         </div>
-        <span style="font-size:13px; font-weight:700; color:${g.score >= 70 ? '#6ee7b7' : '#fca5a5'};">
+        <span class="px-3 py-1 rounded-full text-xs font-extrabold ${g.score >= 70 ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-300'}">
           ${g.score >= 70 ? '✓ Lulus Ujian' : 'Perlu Revisi'}
         </span>
       </div>
 
-      <div class="subscores">
-        <div class="subscore"><div class="l">Ketepatan Konsep</div><div class="v">${b.conceptAccuracy ?? '-'}/25</div></div>
-        <div class="subscore"><div class="l">Kedalaman Analisis</div><div class="v">${b.analyticalDepth ?? '-'}/25</div></div>
-        <div class="subscore"><div class="l">Struktur Argumen</div><div class="v">${b.structureCoherence ?? '-'}/25</div></div>
-        <div class="subscore"><div class="l">Kelengkapan Rubrik</div><div class="v">${b.rubricCompleteness ?? '-'}/25</div></div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="p-3 rounded-2xl bg-parchment-50 dark:bg-wood-950 border border-parchment-200 dark:border-wood-800"><div class="text-[11px] text-wood-500">Ketepatan Konsep</div><div class="text-lg font-extrabold text-brass-700 dark:text-brass-400">${b.conceptAccuracy ?? '-'}/25</div></div>
+        <div class="p-3 rounded-2xl bg-parchment-50 dark:bg-wood-950 border border-parchment-200 dark:border-wood-800"><div class="text-[11px] text-wood-500">Kedalaman Analisis</div><div class="text-lg font-extrabold text-brass-700 dark:text-brass-400">${b.analyticalDepth ?? '-'}/25</div></div>
+        <div class="p-3 rounded-2xl bg-parchment-50 dark:bg-wood-950 border border-parchment-200 dark:border-wood-800"><div class="text-[11px] text-wood-500">Struktur Argumen</div><div class="text-lg font-extrabold text-brass-700 dark:text-brass-400">${b.structureCoherence ?? '-'}/25</div></div>
+        <div class="p-3 rounded-2xl bg-parchment-50 dark:bg-wood-950 border border-parchment-200 dark:border-wood-800"><div class="text-[11px] text-wood-500">Kelengkapan Rubrik</div><div class="text-lg font-extrabold text-brass-700 dark:text-brass-400">${b.rubricCompleteness ?? '-'}/25</div></div>
       </div>
 
-      <p style="font-size:13.8px; color:var(--parchment); background:rgba(16,12,8,0.6); padding:13px; border-radius:10px; border-left:3px solid var(--brass); margin-bottom:12px;">
+      <div class="p-4 rounded-2xl bg-parchment-100/80 dark:bg-wood-950/70 border-l-4 border-brass-500 text-sm text-wood-900 dark:text-parchment-100">
         <strong>Catatan Pustakawan AI:</strong> ${esc(g.feedback)}
-      </p>
+      </div>
 
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; font-size:13px;">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
         <div>
-          <strong style="color:#6ee7b7;">✓ Kekuatan:</strong>
-          <ul style="padding-left:18px; margin-top:4px; color:var(--parchment-dim);">
-            ${(g.strengths || []).map(s => `<li>${esc(s)}</li>`).join('')}
-          </ul>
+          <div class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">✓ Kekuatan Jawaban</div>
+          <ul class="list-disc pl-4 space-y-1 text-wood-700 dark:text-parchment-200">${(g.strengths || []).map(s => `<li>${esc(s)}</li>`).join('')}</ul>
         </div>
         <div>
-          <strong style="color:#fca5a5;">✎ Perlu Diperbaiki:</strong>
-          <ul style="padding-left:18px; margin-top:4px; color:var(--parchment-dim);">
-            ${(g.weaknesses || []).map(w => `<li>${esc(w)}</li>`).join('')}
-          </ul>
+          <div class="font-bold text-rose-700 dark:text-rose-400 mb-1">✎ Area Perbaikan</div>
+          <ul class="list-disc pl-4 space-y-1 text-wood-700 dark:text-parchment-200">${(g.weaknesses || []).map(w => `<li>${esc(w)}</li>`).join('')}</ul>
         </div>
       </div>
 
-      ${g.sampleTip ? `<div style="margin-top:12px; font-size:12.8px; color:var(--brass-bright);">💡 <strong>Saran:</strong> ${esc(g.sampleTip)}</div>` : ''}
+      ${g.sampleTip ? `<div class="text-xs sm:text-sm text-brass-800 dark:text-brass-300 bg-brass-50 dark:bg-brass-500/10 p-3.5 rounded-xl border border-brass-300/60 dark:border-brass-500/30">💡 <strong>Saran Peningkatan:</strong> ${esc(g.sampleTip)}</div>` : ''}
     </div>
   `;
 }
 
-// ==================== TAB 5: PUSTAKAWAN AI (TANYA JAWAB) ====================
+// ==================== TAB 5: PUSTAKAWAN AI ====================
 function viewSage() {
   const r = getRealmById(activeRealmId);
   const quick = [
     `Ringkas poin penting ${r.chapter} (${r.subtitle})`,
     `Jelaskan studi kasus ${r.caseStudy}`,
-    `Apa istilah kunci yang sering keluar di ${r.chapter}?`,
-    `Bandingkan teori utama yang ada di ${r.chapter}`
+    `Istilah kunci yang wajib dihafal di ${r.chapter}`,
+    `Bandingkan teori utama di ${r.chapter}`
   ];
 
   return `
-    <div class="tome-panel">
-      <div class="panel-head">
+    <div class="max-w-4xl mx-auto space-y-4 animate-page-enter">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="panel-title">🕯️ Pustakawan Agung AI — Tanya Jawab Materi</h2>
-          <p class="panel-sub">Tanya apa saja dari 7 kitab PDF Pengbis. Mode aktif: <strong>${aiEngine.getModeLabel()}</strong>.</p>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-brass-700 dark:text-brass-400">Tanya Jawab Berbasis 7 Kitab PDF</span>
+          <h2 class="font-serif text-2xl font-bold text-wood-950 dark:text-parchment-50">🕯️ Pustakawan Agung AI</h2>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn" id="btn-clear-chat">🧹 Bersihkan</button>
-          ${aiEngine.serverAiAvailable ? '' : '<button class="btn gold" id="btn-chat-key">🔑 API Key</button>'}
-        </div>
+        <button id="btn-clear-chat" class="px-3.5 py-2 rounded-xl bg-white dark:bg-wood-900 border border-parchment-300 dark:border-wood-700 text-xs font-bold">🧹 Bersihkan Chat</button>
       </div>
 
-      <div class="quick-chips">
-        ${quick.map(q => `<button class="quick-chip" data-q="${esc(q)}">✨ ${esc(q)}</button>`).join('')}
+      <div class="flex flex-wrap gap-2">
+        ${quick.map(q => `<button data-q="${esc(q)}" class="px-3 py-1.5 rounded-full bg-white dark:bg-wood-900 border border-parchment-300 dark:border-wood-700 hover:border-brass-500 text-xs font-semibold text-wood-700 dark:text-parchment-200">✨ ${esc(q)}</button>`).join('')}
       </div>
 
-      <div class="chat-window">
-        <div class="chat-list" id="chat-list">
+      <div class="bg-white dark:bg-wood-900 rounded-3xl border border-parchment-300 dark:border-wood-800 shadow-soft overflow-hidden flex flex-col h-[500px]">
+        <div id="chat-list" class="flex-1 overflow-y-auto p-5 space-y-3">
           ${state.chatHistory.map(m => `
-            <div class="bubble ${m.role === 'user' ? 'user' : 'sage'}">
+            <div class="max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap ${m.role === 'user'
+              ? 'ml-auto bg-wood-900 dark:bg-brass-500 text-parchment-50 dark:text-wood-950 font-medium'
+              : 'mr-auto bg-parchment-100/90 dark:bg-wood-950 border border-parchment-300 dark:border-wood-800 text-wood-900 dark:text-parchment-100'}">
               <div>${md(m.text)}</div>
-              ${m.citations && m.citations.length ? `<div class="cite">📚 Sumber: ${m.citations.map(esc).join(' • ')}</div>` : ''}
+              ${m.citations && m.citations.length ? `<div class="mt-2 pt-1.5 border-t border-brass-500/25 text-[11px] font-bold text-brass-700 dark:text-brass-400">📚 Sumber: ${m.citations.map(esc).join(' • ')}</div>` : ''}
             </div>
           `).join('')}
-          ${isAsking ? `<div class="bubble sage">🕯️ <em>Pustakawan sedang membuka arsip 7 kitab Pengbis...</em></div>` : ''}
+          ${isAsking ? `<div class="mr-auto bg-parchment-100 dark:bg-wood-950 border border-parchment-300 dark:border-wood-800 rounded-2xl px-4 py-3 text-xs font-semibold text-wood-600 dark:text-parchment-300">🕯️ Pustakawan sedang membuka arsip 7 kitab Pengbis...</div>` : ''}
         </div>
-        <form class="chat-form" id="chat-form">
-          <input type="text" id="chat-input" class="chat-input" placeholder="Tanyakan materi, teori, rumus, atau studi kasus..." autocomplete="off" ${isAsking ? 'disabled' : ''} />
-          <button type="submit" class="btn gold" ${isAsking ? 'disabled' : ''}>Kirim</button>
+        <form id="chat-form" class="p-3 bg-parchment-50 dark:bg-wood-950 border-t border-parchment-200 dark:border-wood-800 flex gap-2">
+          <input id="chat-input" type="text" placeholder="Tanyakan teori, rumus, atau studi kasus Pengbis..." autocomplete="off" ${isAsking ? 'disabled' : ''} class="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-wood-900 border border-parchment-300 dark:border-wood-700 text-sm outline-none focus:border-brass-500" />
+          <button type="submit" ${isAsking ? 'disabled' : ''} class="btn-3d-gold px-5 py-2.5 rounded-xl bg-brass-400 text-wood-950 text-xs font-extrabold">Kirim</button>
         </form>
       </div>
     </div>
   `;
 }
 
-// ==================== RENDER & EVENTS ====================
+// ==================== RENDER & BIND ====================
 function renderMain() {
   const root = document.getElementById('app-root');
   if (currentTab === 'materi') root.innerHTML = viewMateri();
@@ -3120,22 +2433,18 @@ function renderMain() {
   else if (currentTab === 'pilgan') root.innerHTML = viewPilgan();
   else if (currentTab === 'essay') root.innerHTML = viewEssay();
   else if (currentTab === 'sage') root.innerHTML = viewSage();
+  if (window.lucide) lucide.createIcons();
   bindEvents();
 }
 
 function bindEvents() {
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.go)));
-  document.querySelectorAll('[data-pick-book]').forEach(el => el.addEventListener('click', () => {
-    sfx.playClick();
-    setRealm(el.dataset.pickBook);
-  }));
+  document.querySelectorAll('[data-pick-book]').forEach(b => b.addEventListener('click', () => { sfx.playClick(); setRealm(b.dataset.pickBook); }));
 
   // Flashcard
-  const scene = document.getElementById('fc-scene');
-  if (scene) scene.addEventListener('click', () => {
-    sfx.playFlip();
-    fcFlipped = !fcFlipped;
-    document.getElementById('fc-card')?.classList.toggle('flipped', fcFlipped);
+  document.getElementById('fc-scene')?.addEventListener('click', () => {
+    sfx.playFlip(); fcFlipped = !fcFlipped;
+    document.getElementById('fc-card')?.classList.toggle('rotate-y-180', fcFlipped);
   });
   const deck = getRealmById(activeRealmId).flashcards;
   document.getElementById('fc-prev')?.addEventListener('click', () => { sfx.playClick(); fcIndex = (fcIndex - 1 + deck.length) % deck.length; fcFlipped = false; renderMain(); });
@@ -3148,13 +2457,9 @@ function bindEvents() {
   document.getElementById('fc-ok')?.addEventListener('click', () => {
     const card = deck[fcIndex];
     const isNew = !state.masteredCards[card.id];
-    state.masteredCards[card.id] = true;
-    saveState();
-    if (isNew) reward(15, 5, 'Flashcard');
-    else sfx.playHeal();
-    fcIndex = (fcIndex + 1) % deck.length;
-    fcFlipped = false;
-    renderMain();
+    state.masteredCards[card.id] = true; saveState();
+    if (isNew) reward(15, 5, 'Flashcard'); else sfx.playHeal();
+    fcIndex = (fcIndex + 1) % deck.length; fcFlipped = false; renderMain();
   });
 
   // Pilgan
@@ -3162,114 +2467,90 @@ function bindEvents() {
     if (battle.answered) return;
     const i = Number(btn.dataset.opt);
     const q = battle.questions[battle.idx];
-    battle.answered = true;
-    battle.picked = i;
+    battle.answered = true; battle.picked = i;
     if (i === q.answer) {
-      battle.correct += 1;
-      battle.bossHp = Math.max(0, battle.bossHp - 100);
-      sfx.playAttack();
-      reward(25, 10, 'Benar');
+      battle.correct += 1; battle.bossHp = Math.max(0, battle.bossHp - 100);
+      sfx.playAttack(); reward(25, 10, 'Benar');
     } else {
-      state.hp = Math.max(0, state.hp - 20);
-      saveState();
-      renderTopBar();
-      sfx.playDamage();
+      state.hp = Math.max(0, state.hp - 20); saveState(); renderHeader(); sfx.playDamage();
     }
     renderMain();
-    if (i === q.answer) document.getElementById('boss-emblem')?.classList.add('hit');
   }));
-
   document.getElementById('btn-next-q')?.addEventListener('click', () => {
     sfx.playClick();
-    if (battle.idx + 1 < battle.questions.length) {
-      battle.idx += 1; battle.answered = false; battle.picked = null;
-    } else {
+    if (battle.idx + 1 < battle.questions.length) { battle.idx += 1; battle.answered = false; battle.picked = null; }
+    else {
       battle.finished = true;
       if (battle.correct >= 5) {
         sfx.playVictory();
         const prev = state.defeatedBosses[activeRealmId];
         state.defeatedBosses[activeRealmId] = { bestScore: Math.max(prev?.bestScore || 0, battle.correct), total: battle.questions.length };
-        saveState();
-        reward(80, 40, 'Menang Pilgan');
+        saveState(); reward(80, 40, 'Menang Pilgan');
       }
     }
     renderMain();
   });
-
-  const restartBattle = () => { sfx.playClick(); startBattle(activeRealmId); renderMain(); };
-  document.getElementById('btn-restart-battle')?.addEventListener('click', restartBattle);
-  document.getElementById('btn-restart-battle-2')?.addEventListener('click', restartBattle);
-
+  const restart = () => { sfx.playClick(); startBattle(activeRealmId); renderMain(); };
+  document.getElementById('btn-restart-battle')?.addEventListener('click', restart);
+  document.getElementById('btn-restart-battle-2')?.addEventListener('click', restart);
   document.getElementById('btn-heal')?.addEventListener('click', () => {
     if (state.gold < 20 || state.hp >= state.maxHp) return;
     state.gold -= 20; state.hp = Math.min(state.maxHp, state.hp + 30);
-    saveState(); sfx.playHeal(); renderTopBar(); toast('🍵 HP pulih +30'); renderMain();
+    saveState(); sfx.playHeal(); renderHeader(); toast('🍵 HP pulih +30'); renderMain();
   });
   document.getElementById('btn-revive')?.addEventListener('click', () => {
-    state.hp = state.maxHp; saveState(); sfx.playHeal(); renderTopBar(); startBattle(activeRealmId); renderMain();
+    state.hp = state.maxHp; saveState(); sfx.playHeal(); renderHeader(); startBattle(activeRealmId); renderMain();
   });
 
   // Essay
   document.querySelectorAll('[data-pick-essay]').forEach(b => b.addEventListener('click', () => {
     sfx.playClick(); activeEssayId = b.dataset.pickEssay; renderMain();
   }));
-  document.getElementById('essay-key-btn')?.addEventListener('click', openModal);
-
   const area = document.getElementById('essay-input');
   if (area) area.addEventListener('input', () => {
-    state.essayDrafts[activeEssayId] = area.value;
-    saveState();
+    state.essayDrafts[activeEssayId] = area.value; saveState();
     const wc = aiEngine.countWords(area.value);
     const minW = 200;
     const txt = document.getElementById('wc-text');
     const bar = document.getElementById('wc-bar');
     const btn = document.getElementById('btn-grade-essay');
     if (txt) {
-      txt.style.color = wc >= minW ? '#4ade80' : wc >= 120 ? '#e3b967' : '#fca5a5';
+      txt.className = wc >= minW ? 'text-emerald-700 dark:text-emerald-400' : wc >= 120 ? 'text-amber-700 dark:text-brass-400' : 'text-rose-700 dark:text-rose-400';
       txt.textContent = wc >= minW ? `✓ Syarat terpenuhi (${wc} / ${minW} kata)` : `${wc} / ${minW} kata — Kurang ${minW - wc} kata lagi`;
     }
     if (bar) {
       bar.style.width = `${Math.min(100, Math.round((wc/minW)*100))}%`;
-      bar.style.background = wc >= minW ? '#3d7a57' : wc >= 120 ? '#c99a49' : '#9e3333';
+      bar.className = `h-full transition-all duration-200 ${wc >= minW ? 'bg-emerald-600' : wc >= 120 ? 'bg-brass-500' : 'bg-rose-600'}`;
     }
     if (btn && !isGrading) {
       btn.disabled = wc < minW;
-      btn.textContent = wc < minW ? `🔒 Minimal 200 Kata (${wc}/200)` : '✒️ Periksa Essay dengan AI';
+      btn.textContent = wc < minW ? `🔒 Minimal 200 Kata (${wc}/200)` : '✒️ Periksa Jawaban dengan AI';
     }
   });
-
   document.getElementById('btn-grade-essay')?.addEventListener('click', async () => {
     const r = getRealmById(activeRealmId);
     const eq = r.essays.find(e => e.id === activeEssayId);
     const text = (state.essayDrafts[eq.id] || '').trim();
     if (aiEngine.countWords(text) < 200) return;
-    isGrading = true;
-    renderMain();
+    isGrading = true; renderMain();
     try {
       const res = await aiEngine.gradeEssay({ essayText: text, question: eq, realm: r });
-      state.essayGrades[eq.id] = res;
-      saveState();
+      state.essayGrades[eq.id] = res; saveState();
       if (res.score >= 70) sfx.playVictory(); else sfx.playFlip();
       reward(Math.round((res.score/100)*eq.xpReward), Math.round((res.score/100)*80), `Essay Rank ${res.rank}`);
-    } catch (e) {
-      toast('Gagal menilai: ' + e.message);
-    } finally {
-      isGrading = false;
-      renderMain();
-    }
+    } catch (e) { toast('Gagal menilai: ' + e.message); }
+    finally { isGrading = false; renderMain(); }
   });
-
   document.getElementById('btn-ask-outline')?.addEventListener('click', () => {
     const r = getRealmById(activeRealmId);
     const eq = r.essays.find(e => e.id === activeEssayId);
     switchTab('sage');
-    askQuestion(`Buatkan kerangka poin (outline) singkat untuk menjawab essay "${eq.title}" di ${r.chapter}.`);
+    askQuestion(`Buatkan kerangka poin singkat untuk menjawab essay "${eq.title}" di ${r.chapter}.`);
   });
 
   // Sage Chat
   document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => askQuestion(b.dataset.q)));
   document.getElementById('btn-clear-chat')?.addEventListener('click', () => { state.chatHistory = defaultState().chatHistory; saveState(); renderMain(); });
-  document.getElementById('btn-chat-key')?.addEventListener('click', openModal);
   document.getElementById('chat-form')?.addEventListener('submit', e => {
     e.preventDefault();
     const inp = document.getElementById('chat-input');
@@ -3284,50 +2565,54 @@ async function askQuestion(text) {
   if (isAsking || !text.trim()) return;
   sfx.playClick();
   state.chatHistory.push({ role: 'user', text });
-  isAsking = true;
-  saveState();
-  renderMain();
+  isAsking = true; saveState(); renderMain();
   try {
     const res = await aiEngine.askSage({ userMessage: text, realmId: activeRealmId, history: state.chatHistory.slice(0, -1) });
     state.chatHistory.push({ role: 'sage', text: res.text, citations: res.citations });
-    saveState();
-    sfx.playFlip();
+    saveState(); sfx.playFlip();
   } catch (e) {
     state.chatHistory.push({ role: 'sage', text: 'Terjadi kendala: ' + e.message, citations: [] });
-  } finally {
-    isAsking = false;
-    renderMain();
-  }
+  } finally { isAsking = false; renderMain(); }
 }
 
 function openModal() {
   if (aiEngine.serverAiAvailable) return;
   document.getElementById('api-key-input').value = aiEngine.getApiKey();
-  document.getElementById('ai-modal').classList.add('open');
+  document.getElementById('ai-modal').classList.remove('hidden');
+  document.getElementById('ai-modal').classList.add('flex');
 }
-function closeModal() { document.getElementById('ai-modal').classList.remove('open'); }
+function closeModal() {
+  document.getElementById('ai-modal').classList.add('hidden');
+  document.getElementById('ai-modal').classList.remove('flex');
+}
 
 async function init() {
+  initTheme();
   await aiEngine.init();
-  const sel = document.getElementById('chapter-select');
+  const sel = document.getElementById('header-chapter-select');
   sel.innerHTML = REALMS.map(r => `<option value="${r.id}">${r.icon} ${r.chapter}: ${esc(r.subtitle)}</option>`).join('');
   sel.value = activeRealmId;
   sel.addEventListener('change', () => setRealm(sel.value));
 
-  document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-  document.getElementById('btn-sfx').addEventListener('click', () => { sfx.toggle(); renderTopBar(); });
-  document.getElementById('btn-ai').addEventListener('click', openModal);
-  document.getElementById('modal-close').addEventListener('click', closeModal);
-  document.getElementById('ai-modal').addEventListener('click', e => { if (e.target.id === 'ai-modal') closeModal(); });
-  document.getElementById('btn-save-key').addEventListener('click', () => {
-    const k = document.getElementById('api-key-input').value.trim();
-    aiEngine.setApiKey(k);
-    closeModal(); renderTopBar(); renderMain();
-    toast(k ? '🔑 Gemini AI Live aktif!' : '📚 Kembali ke Mode AI Lokal.');
+  ['materi','flashcard','pilgan','essay','sage'].forEach(t => {
+    document.getElementById(`rail-${t}`)?.addEventListener('click', () => switchTab(t));
+    document.getElementById(`mob-${t}`)?.addEventListener('click', () => switchTab(t));
   });
-  document.getElementById('btn-del-key').addEventListener('click', () => {
+
+  document.getElementById('btn-brand')?.addEventListener('click', () => switchTab('materi'));
+  document.getElementById('btn-sfx')?.addEventListener('click', () => { sfx.toggle(); renderHeader(); });
+  document.getElementById('btn-dark')?.addEventListener('click', toggleDarkMode);
+  document.getElementById('btn-ai-status')?.addEventListener('click', openModal);
+  document.getElementById('modal-close')?.addEventListener('click', closeModal);
+  document.getElementById('ai-modal')?.addEventListener('click', e => { if (e.target.id === 'ai-modal') closeModal(); });
+  document.getElementById('btn-save-key')?.addEventListener('click', () => {
+    const k = document.getElementById('api-key-input').value.trim();
+    aiEngine.setApiKey(k); closeModal(); renderHeader(); renderMain();
+    toast(k ? '🔑 Gemini AI aktif!' : '📚 Kembali ke AI Lokal.');
+  });
+  document.getElementById('btn-del-key')?.addEventListener('click', () => {
     aiEngine.setApiKey(''); document.getElementById('api-key-input').value = '';
-    closeModal(); renderTopBar(); renderMain(); toast('API Key dihapus.');
+    closeModal(); renderHeader(); renderMain(); toast('API Key dihapus.');
   });
 
   document.addEventListener('keydown', e => {
@@ -3337,7 +2622,7 @@ async function init() {
     else if (e.code === 'ArrowLeft') document.getElementById('fc-prev')?.click();
   });
 
-  renderTopBar();
+  renderHeader();
   renderMain();
 }
 
