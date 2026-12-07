@@ -1700,7 +1700,7 @@ Evaluasi jawaban mahasiswa di atas secara jujur (jika ngawur/repetitif/di luar t
         : total >= 65
         ? 'Fondasi argumenmu sudah berada di jalur yang tepat, namun beberapa konsep kunci masih bisa dipertajam.'
         : 'Serangan argumenmu masih perlu diperkuat dengan teori spesifik dari Codex agar mampu menumbangkan Bos!'
-    } (Dinilai menggunakan Engine Rubrik Lokal — hubungkan Gemini API Key di menu Rune Key untuk ulasan AI generatif yang lebih mendalam.)`;
+    }`;
 
     const sampleTip = missing.length
       ? `Coba tambahkan 1 paragraf yang membahas keterkaitan antara "${missing.slice(0, 3).join('", "')}" dalam konteks ${realm.caseStudy}.`
@@ -1747,13 +1747,19 @@ Aturan menjawab:
 REFERENSI MATERI PDF PENGBIS:
 ${contextStr || 'Gunakan pengetahuan standar buku Pride, Hughes, & Kapoor - Foundations of Business.'}`;
 
-        const contents = [
-          ...history.slice(-6).map(m => ({
-            role: m.role === 'user' ? 'user' : 'model',
-            parts: [{ text: m.text }]
-          })),
-          { role: 'user', parts: [{ text: userMessage }] }
-        ];
+        const rawHist = history.slice(-6).map(m => ({
+          role: m.role === 'user' ? 'user' : 'model',
+          parts: [{ text: m.text }]
+        }));
+        while (rawHist.length && rawHist[0].role !== 'user') rawHist.shift();
+        const contents = [];
+        for (const item of [...rawHist, { role: 'user', parts: [{ text: userMessage }] }]) {
+          if (contents.length && contents[contents.length - 1].role === item.role) {
+            contents[contents.length - 1].parts[0].text += '\n\n' + item.parts[0].text;
+          } else {
+            contents.push(item);
+          }
+        }
 
         const reply = await this.callGemini({ systemPrompt, contents });
         return {
@@ -1787,7 +1793,7 @@ ${contextStr || 'Gunakan pengetahuan standar buku Pride, Hughes, & Kapoor - Foun
       return `**📜 Gulungan ${idx + 1} (${c.chapter}):**\n${clean}`;
     });
 
-    const text = `🧙‍♂️ **Jawaban dari Arsip Pengbis (Mode RAG Lokal):**\n\nBerdasarkan pertanyaanmu tentang *"${userMessage}"*, berikut materi relevan langsung dari 7 PDF kuliahmu:\n\n${snippets.join('\n\n')}\n\n💡 *Tips Petualang:* Untuk diskusi tanya-jawab bebas yang lebih interaktif & mendalam, klik tombol **🔑 Rune Key AI** di kanan atas dan masukkan Gemini API Key gratismu!`;
+    const text = `🧙‍♂️ **Jawaban dari Arsip Pengbis (Mode RAG Lokal):**\n\nBerdasarkan pertanyaanmu tentang *"${userMessage}"*, berikut materi relevan langsung dari 7 PDF kuliahmu:\n\n${snippets.join('\n\n')}`;
 
     return {
       text,
@@ -2576,10 +2582,7 @@ async function askQuestion(text) {
 }
 
 function openModal() {
-  if (aiEngine.serverAiAvailable) return;
-  document.getElementById('api-key-input').value = aiEngine.getApiKey();
-  document.getElementById('ai-modal').classList.remove('hidden');
-  document.getElementById('ai-modal').classList.add('flex');
+  // API Key dikelola langsung di server Netlify (GEMINI_API_KEY)
 }
 function closeModal() {
   document.getElementById('ai-modal').classList.add('hidden');
